@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1a1a1a" />
+  <title>Nokia Bounce</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="phone">
+    <!-- Top bezel: brand + earpiece -->
+    <div class="bezel-top">
+      <div class="brand">NOKIA</div>
+      <div class="earpiece"></div>
+    </div>
+
+    <!-- Screen area (the monochrome display) -->
+    <div class="screen-frame">
+      <canvas id="game" width="240" height="320"></canvas>
+      <div class="screen-glass"></div>
+    </div>
+
+    <!-- Bottom bezel: the classic Nokia keypad -->
+    <div class="bezel-bottom">
+      <div class="keypad">
+        <div class="key-row">
+          <button class="key" data-key="up">▲</button>
+          <button class="key" data-key="left">◀</button>
+          <button class="key" data-key="down">▼</button>
+          <button class="key" data-key="right">▶</button>
+        </div>
+        <div class="key-row">
+          <button class="key key-nav" data-key="center">
+            <span class="nav-center"></span>
+          </button>
+        </div>
+        <div class="key-row">
+          <button class="key key-call" data-key="start">
+            <span class="call-icon"></span>
+          </button>
+          <button class="key key-end" data-key="pause">
+            <span class="end-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

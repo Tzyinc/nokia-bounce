@@ -1,0 +1,247 @@
+/* ============================================================
+   Nokia Bounce — Nokia phone aesthetic
+   Classic monochrome (green-on-dark) display, phone bezel frame.
+   ============================================================ */
+
+:root {
+  --bg: #141414;
+  --bezel: #2b2b2b;
+  --bezel-dark: #171717;
+  --bezel-edge: #3a3a3a;
+  --screen-off: #0a1a0f;
+  --screen-on: #12331f;
+  --px: #9fe8b0;      /* the "lit" pixel color (classic green) */
+  --px-dim: #4a8a5e;
+  --key: #3a3a3a;
+  --key-top: #4a4a4a;
+  --key-shadow: #111;
+  --accent: #9fe8b0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  background: radial-gradient(circle at 50% 20%, #202020, #0d0d0d);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  font-family: "Courier New", monospace;
+  overflow: hidden;
+  /* Prevent page scrolling / rubber-banding on mobile */
+  overscroll-behavior: none;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ===================== Phone body ===================== */
+.phone {
+  width: min(92vw, 380px);
+  background: linear-gradient(160deg, #343434, #1c1c1c);
+  border-radius: 38px;
+  padding: 18px 16px 26px;
+  box-shadow:
+    0 30px 60px rgba(0, 0, 0, 0.6),
+    inset 0 2px 4px rgba(255, 255, 255, 0.08),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.5);
+  position: relative;
+}
+
+/* Side buttons (decorative) */
+.phone::before,
+.phone::after {
+  content: "";
+  position: absolute;
+  background: linear-gradient(90deg, #111, #2a2a2a);
+  border-radius: 4px;
+}
+.phone::before {
+  left: -5px;
+  top: 120px;
+  width: 6px;
+  height: 60px;
+}
+.phone::after {
+  right: -5px;
+  top: 100px;
+  width: 6px;
+  height: 90px;
+}
+
+/* ===================== Top bezel ===================== */
+.bezel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 14px 14px;
+}
+
+.brand {
+  color: #888;
+  font-weight: bold;
+  letter-spacing: 4px;
+  font-size: 15px;
+  font-family: "Arial", sans-serif;
+}
+
+.earpiece {
+  width: 60px;
+  height: 8px;
+  background: repeating-linear-gradient(
+    90deg,
+    #000 0px,
+    #000 3px,
+    #333 3px,
+    #333 6px
+  );
+  border-radius: 4px;
+}
+
+/* ===================== Screen ===================== */
+.screen-frame {
+  position: relative;
+  background: #000;
+  border-radius: 14px;
+  padding: 10px;
+  box-shadow:
+    inset 0 0 12px rgba(0, 0, 0, 0.9),
+    0 0 0 3px #111;
+}
+
+canvas#game {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--screen-off);
+  border-radius: 6px;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  /* Critical: stop the browser from scrolling when touching the game */
+  touch-action: none;
+}
+
+/* Subtle glass reflection overlay (non-interactive) */
+.screen-glass {
+  position: absolute;
+  inset: 10px;
+  border-radius: 6px;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(255, 255, 255, 0.0) 40%
+  );
+}
+
+/* ===================== Bottom bezel / keypad ===================== */
+.bezel-bottom {
+  padding-top: 20px;
+}
+
+.keypad {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.key-row {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.key {
+  width: 52px;
+  height: 44px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--key-top), var(--key));
+  box-shadow:
+    0 3px 0 var(--key-shadow),
+    inset 0 1px 2px rgba(255, 255, 255, 0.15);
+  color: #999;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.05s, box-shadow 0.05s;
+}
+
+.key:active {
+  transform: translateY(3px);
+  box-shadow:
+    0 0px 0 var(--key-shadow),
+    inset 0 1px 2px rgba(255, 255, 255, 0.15);
+}
+
+/* D-pad: cross shape */
+.key-nav {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  position: relative;
+  background: radial-gradient(circle at 50% 40%, #4a4a4a, #2a2a2a);
+}
+
+.nav-center {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, #5a5a5a, #333);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.2);
+}
+
+/* Call / end keys */
+.key-call,
+.key-end {
+  width: 60px;
+  height: 44px;
+}
+.key-call {
+  border-radius: 22px 22px 8px 8px;
+}
+.key-end {
+  border-radius: 8px 8px 22px 22px;
+}
+
+.call-icon,
+.end-icon {
+  width: 22px;
+  height: 14px;
+  border-radius: 7px;
+}
+.call-icon {
+  background: #6fd68a;
+}
+.end-icon {
+  background: #d66f6f;
+}
+
+/* ===================== Responsive ===================== */
+@media (max-width: 400px) {
+  .phone {
+    width: 96vw;
+    padding: 14px 12px 20px;
+    border-radius: 30px;
+  }
+  .key {
+    width: 46px;
+    height: 40px;
+  }
+  .key-nav {
+    width: 84px;
+    height: 84px;
+  }
+}
